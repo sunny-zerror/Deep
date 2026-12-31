@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { globeClips, globePhotos } from "@/data/globe";
+import { pageUncovered } from "@/lib/loader";
 import { cn } from "@/utils/cn";
 
 /** Pixels a pointer may move and still count as a tap */
@@ -36,7 +37,7 @@ export default function HeroGlobe({ dived, onDive, className }) {
         return; // no WebGL: the hero works without the globe
       }
       globeRef.current = globe;
-      globe.open();
+      globe.open(pageUncovered());
       if (divedRef.current) globe.dive();
 
       const resizer = new ResizeObserver(() => globe.resize());

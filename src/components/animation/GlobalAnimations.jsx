@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
+import { pageUncovered } from "@/lib/loader";
 
 /*
  * Site-wide scroll animations, switched on with data attributes — so sections stay Server
@@ -116,8 +117,9 @@ export default function GlobalAnimations() {
     let mm;
     let cancelled = false;
 
-    // Split text only once the brand fonts are in, or the lines break in the wrong places
-    document.fonts.ready.then(() => {
+    // Split text only once the brand fonts are in, or the lines break in the wrong places — and
+    // on the first visit, once the loader has made way
+    Promise.all([document.fonts.ready, pageUncovered()]).then(() => {
       if (cancelled) return;
       mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {

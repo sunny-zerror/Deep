@@ -32,7 +32,7 @@ public/
 src/
   app/                       routes: layout, page (home), not-found, error, icons, sitemap, robots, llms.txt
   components/
-    layout/                  SiteLayout, Header, MobileMenu, Main, Footer, Logo
+    layout/                  SiteLayout, Loader, Header, MobileMenu, Main, Footer, Logo
     sections/home/           HomeHero, HomeIntro, HomeVodcast, HomeNewsletter, HomeUtility, HomePicks
     cards/                   EpisodeCard, EpisodePlayer, StoryCard, GuideCard, CreatorCard
     forms/                   NewsletterForm, GuideSearch
@@ -45,7 +45,7 @@ src/
   config/site.js             ← the brand, every link and the menus
   data/                      ← the content: episodes, stories, guides, creators, globe photos, line paths
   hooks/                     useMarquee
-  lib/                       seo.js, schema.js, gsap.js
+  lib/                       seo.js, schema.js, gsap.js, loader.js and loaderRoute.js (the opening)
   styles/                    globals.css (colours, spacing, layout) and fonts.css (typography)
   utils/                     url.js, format.js, cn.js
 ```
@@ -70,6 +70,7 @@ Everything is measured from the two frames: 1440px (desktop) and 402px (mobile).
 
 | Where | What moves |
 | --- | --- |
+| Loader | 2 seconds when the site opens on the homepage: a line loops around the logo behind the paper plane, turns the screen green, and the logo flies into the header. Timing in `globals.css` ("The loader"), its line in `src/data/lines.js`, the logo parts in `src/data/logo.js` |
 | Hero | Three.js globe of photos and clips; drag to turn, "Dive into the globe" zooms in (Escape or the globe button goes back) |
 | Intro | the travelers point, wave and blink in a loop, and do something bigger on hover or tap |
 | Behind the sections | the green and yellow lines draw themselves as you scroll |

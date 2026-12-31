@@ -367,9 +367,9 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
   };
 
   return {
-    /** Shows the globe once its photos are in; resolves then */
-    async open() {
-      await loadPhotos("-sm");
+    /** Shows the globe once its photos are in and `cue` (a promise) has resolved; resolves then */
+    async open(cue) {
+      await Promise.all([loadPhotos("-sm"), cue]);
       if (disposed) return;
       gsap.to(shared.uOpen, { value: 1, duration: still ? 0 : 2.4, ease: "power2.out" });
       gsap.to(boost, { value: 0, duration: 2.6, ease: "power3.out" });

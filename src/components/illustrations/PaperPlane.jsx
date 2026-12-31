@@ -4,6 +4,17 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/utils/cn";
 
+/** The drawing itself, 118×84, for use inside an <svg>. Also flies ahead of the loader's line. */
+export function PlaneShape() {
+  return (
+    <g strokeWidth="4.5" strokeLinejoin="round" className="stroke-maroon">
+      <path d="M5 35.4 112.4 7.6 49.2 53.1Z" className="fill-paper" />
+      <path d="M112.4 7.6 60 65.2 72.5 81.5Z" className="fill-paper" />
+      <path d="M112.4 7.6 49.2 53.1 45 77.5 60 65.2Z" className="fill-yellow" />
+    </g>
+  );
+}
+
 /** The newsletter's paper plane: flies in, hovers in place, and does a loop when you touch it */
 export default function PaperPlane({ className }) {
   const scope = useRef(null);
@@ -50,15 +61,8 @@ export default function PaperPlane({ className }) {
   return (
     <div ref={scope} aria-hidden className={cn("w-27.75", className)} onPointerEnter={loop} onClick={loop}>
       <div>
-        <svg
-          viewBox="0 0 118 84"
-          strokeWidth="4.5"
-          strokeLinejoin="round"
-          className="w-full animate-float overflow-visible stroke-maroon"
-        >
-          <path d="M5 35.4 112.4 7.6 49.2 53.1Z" className="fill-paper" />
-          <path d="M112.4 7.6 60 65.2 72.5 81.5Z" className="fill-paper" />
-          <path d="M112.4 7.6 49.2 53.1 45 77.5 60 65.2Z" className="fill-yellow" />
+        <svg viewBox="0 0 118 84" className="w-full animate-float overflow-visible">
+          <PlaneShape />
         </svg>
       </div>
     </div>

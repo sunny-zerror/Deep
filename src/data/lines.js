@@ -28,3 +28,45 @@ export const yellowLine = {
     d: "M420 4498C390 4510 376 4533 376 4565V4930C376 4972 346 4996 310 4996C294 4996 281 4996.6 264 4986.8L178 4937.1A44 44 0 1 1 222 4937.1L92 5012.1C60 5030.6 26 5052 26 5094V5520C26 5562 56 5588 92 5588C108 5588 122 5586.9 136 5578.8L222 5529.1A44 44 0 1 0 178 5529.1L310 5605.3C348 5627 376 5650 376 5690V5958C376 6000 392 6022 420 6036",
   },
 };
+
+/**
+ * The loader's route (components/layout/Loader.jsx): in from the left, once around the logo in the
+ * middle of the screen, off to the top right. It's cropped to fill the screen, so here `box` is a whole screen.
+ * `enter` and `leave` are Bézier curves of four points; they meet at the bottom of the ring, running level.
+ */
+export const loaderLine = {
+  desktop: {
+    box: [0, 0, 1440, 900],
+    width: 92,
+    radius: 260,
+    enter: [
+      [-140, 850],
+      [140, 850],
+      [420, 710],
+      [720, 710],
+    ],
+    leave: [
+      [720, 710],
+      [1080, 710],
+      [1260, 460],
+      [1600, 210],
+    ],
+  },
+  mobile: {
+    box: [0, 0, 402, 874],
+    width: 46,
+    radius: 154,
+    enter: [
+      [-70, 720],
+      [30, 720],
+      [110, 591],
+      [201, 591],
+    ],
+    leave: [
+      [201, 591],
+      [330, 591],
+      [420, 540],
+      [490, 400],
+    ],
+  },
+};

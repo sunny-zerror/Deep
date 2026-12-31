@@ -6,7 +6,7 @@
  *   1. Tokens   colours, spacing rhythm, radii, easing — each one is also a Tailwind utility
  *   2. Base     page defaults
  *   3. Layout   container · cover · no-scrollbar · notched · link-line
- *   4. Motion   keyframes, scroll-animation pre-hide, reduced motion
+ *   4. Motion   keyframes, loader, scroll-animation pre-hide, reduced motion
  */
 @import "tailwindcss";
 @import "./fonts.css";
@@ -211,6 +211,116 @@
   100% {
     background-position: 0 100%;
     background-size: 100% 0.125rem;
+  }
+}
+
+/*
+ * The loader (src/components/layout/Loader.jsx), 2s from the first paint. All CSS, so it never waits
+ * for JavaScript — and only `transform` and `opacity`, so it stays smooth while JavaScript starts up.
+ * Keep it that way: stroke-dashoffset, clip-path or sizes would stutter. The page's own entrances
+ * start when `loader-sheet` ends (src/lib/loader.js).
+ *
+ *   0.0  the line draws itself around the logo, the plane ahead of it (keyframes: src/lib/loaderRoute.js),
+ *        while the logo assembles
+ *   1.1  the ring swells until the screen is as green as the hero, and the logo sets off
+ *   1.8  the sheet is gone: the hero's text and globe come in
+ *   2.0  the logo lands in the header, which has dropped in to meet it
+ */
+@theme {
+  --animate-loader-sheet: loader-sheet 1.8s forwards;
+  --animate-loader-swell: loader-swell 0.65s cubic-bezier(0.6, 0, 0.5, 1) 1.1s forwards;
+  --animate-loader-close: loader-close 0.4s cubic-bezier(0.6, 0, 0.5, 1) 1.1s forwards;
+  --animate-loader-bar-x: loader-bar-x linear both;
+  --animate-loader-bar-y: loader-bar-y linear both;
+  --animate-loader-letter: loader-rise 0.7s var(--ease-out-expo) both;
+  --animate-loader-logo: loader-land 0.85s cubic-bezier(0.76, 0, 0.24, 1) 1.15s both;
+
+  @keyframes loader-sheet {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  /* A green disc, from the size of the ring to the whole screen … */
+  @keyframes loader-swell {
+    from {
+      transform: scale(var(--ring));
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* … and the hole in its middle */
+  @keyframes loader-close {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(0);
+    }
+  }
+
+  @keyframes loader-bar-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes loader-bar-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes loader-rise {
+    from {
+      transform: translateY(110%);
+    }
+  }
+
+  /* From the middle of the screen to its place in the header */
+  @keyframes loader-land {
+    from {
+      transform: translate(-50%, calc(-50% + 50svh - var(--loader-slot)));
+    }
+    to {
+      transform: translate(-50%, -50%) scale(var(--loader-landed));
+    }
+  }
+}
+
+@keyframes loader-pill {
+  from {
+    transform: translateY(-200%);
+  }
+}
+
+@keyframes loader-swap {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* No loader for visitors who prefer less motion, or who arrive at a #section */
+:root:has(:target) [data-loader] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-loader] {
+    display: none;
+  }
+}
+
+/* The header drops in to meet the logo, and its own logo takes over on landing */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(:has(:target)) [data-loader] ~ header nav {
+    animation: loader-pill 0.75s var(--ease-out-expo) 1.35s both;
+
+    & img {
+      animation: loader-swap 2s step-end both;
+    }
   }
 }
 
