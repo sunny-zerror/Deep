@@ -1,0 +1,24 @@
+# DEEP Traveler — working notes for Claude
+
+Next.js App Router · JavaScript (no TypeScript) · Tailwind CSS v4 · Lenis · GSAP · Three.js. Homepage only, front-end only. Created from Zerror's frontend-project-setup starter; `README.md` maps the folders.
+
+## Rules
+
+- **Brand data lives in `src/config/site.js`.** Never hard-code the brand name, contact details, URLs or social links in components — read `siteConfig`. Every link and the menus are in `links` and `navigation` there. A new page goes into `siteRoutes`, which feeds its metadata, the sitemap, llms.txt and breadcrumbs.
+- **Pages stay thin.** `src/app/**/page.js` exports `metadata` (`createPageMetadata(path)`, or `createMetadata({ … })` from `generateMetadata` on dynamic routes), renders `<JsonLd data={pageSchema(path)} />` and lists its sections. Markup lives in `src/components/sections/<page>/<Page><Section>.jsx`, exported from that folder's `index.js`. Shared pieces go in `components/ui/`.
+- **Server Components by default.** Add `"use client"` only for state, effects or browser APIs — never just to animate.
+- **Styling.** Use the tokens and classes from `globals.css` and `fonts.css`: `container`, `px-gutter`, `pt-header`, `bg-cream`, `text-ink`, `rounded-panel`, `text-lead`, `text-body`, `text-cta`, `heading`… Don't hard-code colours, font sizes or one-off spacing — add a token. Text on green, yellow and blue is ink. One `h1` per page and headings in order. No new CSS files.
+- **Sizes come from the frames.** `1rem` = 16px of the frame (402px mobile, 1440px desktop); the root font size scales with the screen. One breakpoint: `md` = 64rem (1024px). Between 1024 and 1170px the root stops shrinking at 13px, so check that range when something is sized to the screen width.
+- **Fonts.** woff2 files in `public/fonts/<family>/`, declared once in `fonts.css` (one family name, a block per weight, `font-display: swap`).
+- **Animation.** Prefer the data attributes: `data-heading-effect`, `data-para-effect`, `data-img-effect`, `data-reveal` (`="stagger"`, `="fade"`), `data-parallax`, `data-drift`. Custom GSAP: import from `@/lib/gsap` only, inside `useGSAP` with a `scope`, wrapped in `gsap.matchMedia()` for `prefers-reduced-motion: no-preference`. Lenis is `window.lenis`: overlays that scroll need `data-lenis-prevent` and should `stop()` it while open. Route-change scrolling and `ScrollTrigger.refresh()` already happen in `LenisScroll` — don't add more.
+- **React Compiler is on.** Don't pass refs into functions during render (so no `contextSafe`); use plain event handlers.
+- **Globe.** `createGlobe.js` owns the Three.js scene and cleans up after itself; React only mounts it and passes `dived`. Photos and clips are listed in `src/data/globe.js`.
+- **Links.** Internal: `Link` from `next-view-transitions` (page transitions). External: `<a target="_blank" rel="noopener noreferrer">`. `Button` picks the right one from `href`; menus use `NavLink`, which also glides to `#section` anchors on the current page.
+- **Media.** Images in `public/images/<page>/`, videos in `public/videos/<page>/`. Render images with `next/image` and a meaningful `alt`.
+- **Content lists** (episodes, stories, guides, creators, line paths) go in `src/data/`, not in components or `store/`.
+- **SEO.** Whatever the structured data says must also be visible on the page — pass on-page FAQs to `pageSchema(path, { faqs })`. Dynamic routes add their URLs to `src/app/sitemap.js` and call `pageSchema(path, { title, description, crumbs })`. Hidden pages: `noIndex: true`.
+- **Secrets.** There is no server code here: never put a private API key in this repo, and nothing secret in a `NEXT_PUBLIC_` variable.
+
+## Before finishing a change
+
+Run `npm run lint` and `npm run build` and fix what they report; `npm run format` tidies the code.

@@ -1,0 +1,242 @@
+/*
+ * globals.css — design tokens, page defaults and the layout classes every section uses.
+ * Typography is in fonts.css. One breakpoint for everything: md = 64rem (1024px). Below it the
+ * mobile frame (402px wide) applies, above it the desktop frame (1440px wide).
+ *
+ *   1. Tokens   colours, spacing rhythm, radii, easing — each one is also a Tailwind utility
+ *   2. Base     page defaults
+ *   3. Layout   container · cover · no-scrollbar · notched · link-line
+ *   4. Motion   keyframes, scroll-animation pre-hide, reduced motion
+ */
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ---------- 1. Tokens ------------------------------------------------------------------ */
+/*
+ * --color-green → text-green, bg-green, border-green …
+ * Keep siteConfig.colors (src/config/site.js) in step for the browser bar and social card.
+ * On green, yellow, blue and coral, text is always ink: white is for the logo and huge lettering.
+ */
+@theme static {
+  --breakpoint-md: 64rem;
+
+  /* Colour */
+  --color-ink: #000000; /* text, black buttons */
+  --color-paper: #ffffff; /* cards, header, inputs */
+  --color-cream: #f6f3ec; /* page background, light panels */
+  --color-green: #6aa83d; /* hero, green line, utility panel */
+  --color-lime: #7db926; /* Shop button, footer rule */
+  --color-yellow: #ffc639; /* yellow line, highlights, play buttons */
+  --color-blue: #699ed2; /* tags, featured story */
+  --color-coral: #e15b4f; /* illustration accent */
+  --color-maroon: #6b0f1a; /* menu links, illustration outlines */
+  --color-muted: #565455; /* placeholders, secondary text */
+
+  /* Spacing — phones; desktop values below */
+  --spacing-gutter: 1.25rem; /* page side padding → px-gutter (.container) */
+  --spacing-header: 3.75rem; /* room the floating header takes → pt-header, scroll offset */
+
+  /* Corners */
+  --radius-panel: 2rem; /* the big rounded top of each panel → rounded-t-panel */
+  --radius-card: 0.5rem; /* story cards */
+  --radius-photo: 1.25rem; /* guide photos */
+  --radius-episode: 1.5rem; /* vodcast cards */
+
+  /* Layout */
+  --container-site: 106rem; /* max content width → .container */
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1); /* → ease-out-expo */
+}
+
+@media (width >= 64rem) {
+  :root {
+    /* Desktop */
+    --spacing-gutter: 3.0625rem;
+    --spacing-header: 5.5rem;
+    --radius-panel: 4rem;
+    --radius-episode: 1.75rem;
+  }
+}
+
+/* ---------- 2. Base ------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Scrollbar hidden site-wide — the page still scrolls. Delete these two rules to show it. */
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  body {
+    min-height: 100svh;
+    /* No sideways scroll — and unlike `hidden`, clip doesn't break position: sticky */
+    overflow-x: clip;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  /* Links to #sections land below the floating header */
+  [id] {
+    scroll-margin-top: calc(var(--spacing-header) + 1.5rem);
+  }
+
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-yellow);
+    color: var(--color-ink);
+  }
+}
+
+/* ---------- 3. Layout ----------------------------------------------------------------- */
+/* Centred content, capped at --container-site, with the page gutter on both sides */
+@utility container {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Media that fills its frame */
+@utility cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A ticket-like bite out of the left and right edge (creator photos) */
+@utility notched {
+  --notch: 0.625rem;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+
+/* Underlined text link: on hover the line slides out and draws itself again */
+@utility link-line {
+  padding-bottom: 0.1875rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.125rem no-repeat;
+
+  @media (hover: hover) {
+    &:hover,
+    .group:hover & {
+      animation: redraw-line 0.8s var(--ease-out-expo);
+    }
+  }
+}
+
+/* ---------- 4. Motion ----------------------------------------------------------------- */
+@theme {
+  --animate-float: float 5s ease-in-out infinite; /* paper plane, small photos */
+  --animate-sway: sway 6s ease-in-out infinite; /* stickers */
+  --animate-blink: blink 5.2s linear infinite; /* the travelers' eyes */
+  --animate-steam: steam 3.2s ease-out infinite; /* coffee */
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8%) rotate(3deg);
+    }
+  }
+
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-14deg);
+    }
+    50% {
+      transform: rotate(-4deg);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      transform: scaleY(1);
+    }
+    97% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(30%);
+    }
+    40% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-40%);
+    }
+  }
+}
+
+@keyframes redraw-line {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 0.125rem;
+  }
+  45% {
+    background-position: 100% 100%;
+    background-size: 0 0.125rem;
+  }
+  46% {
+    background-position: 0 100%;
+    background-size: 0 0.125rem;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 0.125rem;
+  }
+}
+
+/*
+ * Scroll-animated elements (src/components/animation/GlobalAnimations.jsx) stay hidden until their
+ * animation is ready, so nothing flashes before it starts — and show anyway after 3s.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :is([data-heading-effect], [data-para-effect], [data-img-effect], [data-reveal]):not([data-animated]) {
+    visibility: hidden;
+    animation: reveal-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

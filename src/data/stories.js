@@ -1,0 +1,48 @@
+/* Newsletter stories. The first one gets the large blue card. */
+export const stories = [
+  {
+    slug: "why-a-motor-tour-is-a-deeper-travel-experience",
+    title: "Why a motor tour is a deeper travel experience. We asked John Stone!",
+    category: "On the road",
+    minutes: 6,
+    image: "/images/home/newsletter/motor-tour.webp",
+    alt: "Three riders with backpacks on an empty road through rice fields",
+    sticker: "Expert opinion",
+  },
+  {
+    slug: "what-to-order-when-you-cant-read-the-menu",
+    title: "What to order when you can’t read the menu",
+    text: "Point at what your neighbor is having, smile, and three more tips that always work.",
+    category: "Food",
+    minutes: 4,
+    image: "/images/home/newsletter/food.webp",
+    alt: "A cook in the steam of a street kitchen at night",
+  },
+  {
+    slug: "how-to-shop-at-a-market-without-a-shared-language",
+    title: "How to shop at a market without a shared language",
+    text: "Ten fingers, a calculator and a good laugh will get you a long way.",
+    category: "Culture",
+    minutes: 5,
+    image: "/images/home/newsletter/market.webp",
+    alt: "A fruit stall stacked with melons, mangoes and crates",
+  },
+  {
+    slug: "a-morning-with-a-camel-family",
+    title: "A morning with a camel family",
+    text: "Breakfast starts before sunrise, and the youngest camel decides who eats first.",
+    category: "People",
+    minutes: 3,
+    image: "/images/home/newsletter/camel.webp",
+    alt: "A camel and its herders under a clear blue sky",
+  },
+  {
+    slug: "getting-lost-on-purpose-in-an-old-palace",
+    title: "Getting lost on purpose in an old palace",
+    text: "Put the map away for an hour. The best rooms are the quiet ones.",
+    category: "Culture",
+    minutes: 7,
+    image: "/images/home/newsletter/palace.webp",
+    alt: "A visitor walking under the carved arches of a palace",
+  },
+];
