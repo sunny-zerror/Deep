@@ -13,7 +13,10 @@ export default function SectionHeading({ id, title, text, link, align = "center"
       className={cn("flex flex-col", align === "center" ? "items-center text-center" : "items-start", className)}
     >
       <h2 data-heading-effect>{title}</h2>
-      <p className="mt-2.5 max-w-150 text-lead md:mt-5.25 md:max-w-200" data-para-effect>
+      <p
+        className="mt-2.5 max-w-150 text-lead md:mt-5.25 md:max-w-200 tablet:mt-4 tablet:text-balance"
+        data-para-effect
+      >
         {text}
       </p>
       {children}

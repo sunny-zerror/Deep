@@ -13,7 +13,7 @@ const FEATURED = Math.max(
   episodes.findIndex((episode) => episode.featured),
 );
 
-/** On phones the row starts at the featured episode; the ones before it move to the end */
+/** On phones and tablets the row starts at the featured episode; the ones before it move to the end */
 const mobileOrder = (index) => (index < FEATURED ? "max-md:order-last" : "");
 
 export default function HomeVodcast() {
@@ -26,7 +26,7 @@ export default function HomeVodcast() {
   ];
 
   return (
-    <section className="pt-26 md:pt-22.5">
+    <section className="pt-26 md:pt-22.5 tablet:pt-20">
       <div className="relative container">
         <SectionHeading
           id="vodcast"
@@ -51,7 +51,7 @@ export default function HomeVodcast() {
       </div>
 
       <div
-        className="mt-8.5 no-scrollbar flex snap-x snap-mandatory scroll-px-gutter gap-3 overflow-x-auto px-gutter md:mt-18 md:gap-4 md:overflow-visible md:px-4"
+        className="mt-8.5 no-scrollbar flex snap-x snap-mandatory scroll-px-gutter gap-3 overflow-x-auto px-gutter md:mt-18 md:gap-4 md:overflow-visible md:px-4 tablet:mt-10 tablet:gap-5"
         data-reveal="stagger"
       >
         {episodes.map((episode, index) => (

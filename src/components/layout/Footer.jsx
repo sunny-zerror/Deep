@@ -7,8 +7,8 @@ import { links, navigation, siteConfig } from "@/config/site";
 export default function Footer() {
   return (
     <footer className="relative z-10 -mt-(--radius-panel) rounded-t-panel bg-cream">
-      <div className="container pt-9 pb-8 md:pt-36 md:pb-10">
-        <div className="mb-29 flex flex-col items-start max-md:hidden">
+      <div className="container pt-9 pb-8 sm:pb-10 md:pt-36 tablet:pt-22">
+        <div className="mb-29 flex flex-col items-start max-sm:hidden tablet:mb-16">
           <h2 data-heading-effect>
             Where to
             <br />
@@ -24,21 +24,24 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="md:flex md:justify-between md:border-t-3 md:border-lime md:pt-12">
+        <div className="sm:border-t-3 sm:border-lime sm:pt-12 md:flex md:justify-between">
           <div>
-            <Logo className="w-24 md:w-56.25" />
-            <p className="mt-4 max-md:hidden">By the creators of Peking Express</p>
+            <Logo className="w-24 md:w-56.25 tablet:w-44" />
+            <p className="mt-4 max-sm:hidden">By the creators of Peking Express</p>
           </div>
 
-          {/* Desktop: titled columns */}
-          <nav aria-label="Footer" className="flex gap-16 max-md:hidden">
+          {/* Tablet and desktop: titled columns */}
+          <nav
+            aria-label="Footer"
+            className="flex gap-16 max-sm:hidden tablet:mt-12 tablet:justify-between tablet:gap-6"
+          >
             {navigation.footer.map((column) => (
               <div key={column.title}>
                 <p className="heading text-h5">{column.title}</p>
                 <ul className="mt-3.5 space-y-5 text-body-lg">
                   {column.items.map((item) => (
                     <li key={item.label}>
-                      <NavLink href={item.href} className="link-line" style={{ backgroundSize: "0 0.125rem" }}>
+                      <NavLink href={item.href} className="link-bar">
                         {item.label}
                       </NavLink>
                     </li>
@@ -49,7 +52,7 @@ export default function Footer() {
           </nav>
 
           {/* Phones: one list in two columns */}
-          <nav aria-label="Footer" className="mt-4 md:hidden">
+          <nav aria-label="Footer" className="mt-4 sm:hidden">
             <ul className="columns-2 gap-4">
               {navigation.footerMobile.map((item) => (
                 <li key={item.label}>
@@ -62,14 +65,14 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="flex items-center justify-between gap-4 max-md:mt-4 max-md:border-t max-md:border-maroon max-md:pt-6.5 md:mt-13">
+        <div className="flex items-center justify-between gap-4 max-sm:mt-4 max-sm:border-t max-sm:border-maroon max-sm:pt-6.5 sm:mt-13">
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}
           </p>
-          <ul className="flex gap-4 md:gap-8">
+          <ul className="flex gap-4 sm:gap-8">
             {navigation.legal.map((item) => (
               <li key={item.href}>
-                <NavLink href={item.href} className="link-line" style={{ backgroundSize: "0 0.125rem" }}>
+                <NavLink href={item.href} className="link-bar">
                   {item.label}
                 </NavLink>
               </li>

@@ -1,7 +1,27 @@
 "use client";
 
 import { RiCloseLine } from "@remixicon/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Skeleton from "@/components/ui/Skeleton";
+
+/** The film, with a skeleton until it can play */
+function Film({ episode }) {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="relative overflow-hidden">
+      <video
+        src={episode.video}
+        controls
+        autoPlay
+        playsInline
+        onLoadedData={() => setLoaded(true)}
+        className="aspect-1072/478 w-full bg-ink object-cover"
+      />
+      {!loaded && <Skeleton tone="green" />}
+    </div>
+  );
+}
 
 /** The episode in a dialog over the page. Open while `episode` is set. */
 export default function EpisodePlayer({ episode, onClose }) {
@@ -28,15 +48,7 @@ export default function EpisodePlayer({ episode, onClose }) {
     >
       {episode && (
         <>
-          <video
-            key={episode.slug}
-            src={episode.video}
-            poster={episode.image}
-            controls
-            autoPlay
-            playsInline
-            className="aspect-1072/478 w-full bg-ink object-cover"
-          />
+          <Film key={episode.slug} episode={episode} />
           <div className="flex items-end justify-between gap-6 p-5 md:p-7">
             <div>
               <h2 className="text-h3 leading-tight normal-case">{episode.title}</h2>

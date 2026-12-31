@@ -5,7 +5,7 @@
  *   1. Brand fonts   @font-face — files in public/fonts/<family>/ (licence: public/fonts/OFL.txt)
  *   2. Families      --font-primary (headings) · --font-secondary (text, menu, buttons)
  *   3. Root size     the html font-size every rem on the site scales from
- *   4. Headings      h1–h6 plus the two card sizes, mobile then desktop
+ *   4. Headings      h1–h6 plus the two card sizes: phone, tablet, desktop
  *   5. Text styles   statement · lead · body-lg · body · link · cta · ui
  *
  * Three fonts, three jobs: Expanded ExtraBold for headings, Medium for text, SemiBold for buttons.
@@ -46,9 +46,22 @@
 
 /* ---------- 3. Root size -------------------------------------------------------------- */
 @layer base {
-  /* 1rem = 16px on the 402px mobile frame, and grows with the screen up to tablets */
+  /* 1rem = 16px on the 402px mobile frame, and grows with the screen */
   html {
     font-size: clamp(14px, calc(100vw * 16 / 402), 21px);
+  }
+
+  /* 1rem = 16px on an 820px tablet; a little less on phones held sideways, which are low */
+  @media (37.5rem <= width < 64rem) {
+    html {
+      font-size: clamp(15px, calc(100vw * 16 / 820), 19px);
+    }
+  }
+
+  @media (37.5rem <= width < 64rem) and (orientation: landscape) {
+    html {
+      font-size: 14px;
+    }
   }
 
   /* 1rem = 16px on the 1440px desktop frame; the layout keeps its proportions on any screen */
@@ -72,6 +85,22 @@
   --text-callout: 1.75rem; /* the sign-up card */
 }
 
+@media (37.5rem <= width < 64rem) {
+  :root {
+    /* Tablet */
+    --text-h1: 3.5rem;
+    --text-h2: 3.25rem;
+    --text-h4: 1.4375rem;
+    --text-feature: 1.875rem;
+  }
+}
+
+@media (37.5rem <= width < 64rem) and (orientation: landscape) {
+  :root {
+    --text-h1: 2.5rem;
+  }
+}
+
 @media (width >= 64rem) {
   :root {
     /* Desktop */
@@ -80,6 +109,13 @@
     --text-h3: 1.875rem;
     --text-feature: 3.375rem;
     --text-callout: 2.375rem;
+  }
+}
+
+/* Upright desktop-size screens (iPad Pro): the title has the full width to itself */
+@media (width >= 64rem) and (orientation: portrait) {
+  :root {
+    --text-h1: 4.5rem;
   }
 }
 
@@ -141,6 +177,10 @@
   line-height: 1.25;
   letter-spacing: -0.027em;
 
+  @media (37.5rem <= width < 64rem) {
+    font-size: 2.125rem;
+  }
+
   @media (width >= 64rem) {
     font-size: 2.75rem;
     line-height: 1.23;
@@ -151,6 +191,10 @@
 @utility text-lead {
   font-size: 1.125rem;
   line-height: 1.44;
+
+  @media (37.5rem <= width < 64rem) {
+    font-size: 1.25rem;
+  }
 
   @media (width >= 64rem) {
     font-size: 1.5rem;
@@ -178,6 +222,10 @@
 @utility text-link {
   font-size: 1.25rem;
   line-height: 1.4;
+
+  @media (37.5rem <= width < 64rem) {
+    font-size: 1.125rem;
+  }
 }
 
 /* Buttons */

@@ -87,7 +87,10 @@ function HalfRing({ side, name, radius, width }) {
 function Route({ screen, name, unit, width, radius, cover, reach, enter, leave }) {
   return (
     <div
-      className={cn("absolute top-1/2 left-1/2", screen === "desktop" ? "max-md:hidden" : "md:hidden")}
+      className={cn(
+        "absolute top-1/2 left-1/2",
+        screen === "desktop" ? "hidden md:block beside:block" : "md:hidden beside:hidden",
+      )}
       style={{ "--u": unit }}
     >
       <Curve name={`${name}-enter`} reach={reach} width={width} drawing={enter} />
@@ -193,13 +196,13 @@ export default function Loader() {
       <div
         data-loader="logo"
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-3 z-60 px-gutter [--loader-landed:0.24] [--loader-slot:2rem] md:top-4.5 md:[--loader-landed:0.1875] md:[--loader-slot:2.75rem]"
+        className="pointer-events-none fixed inset-x-0 top-3 z-60 px-gutter [--loader-landed:0.24] [--loader-slot:2rem] sm:top-4.5 sm:[--loader-landed:0.1875] sm:[--loader-slot:2.75rem] tablet:beside:[--loader-landed:0.3]"
       >
-        <div className="mx-auto h-10 max-w-220 pr-1.25 pl-4 md:h-13 md:pr-1.75 md:pl-5.5">
+        <div className="mx-auto h-10 max-w-220 pr-1.25 pl-4 sm:h-13 sm:pr-1.75 sm:pl-5.5">
           <div className="relative h-full">
             <div
               ref={logo}
-              className="absolute top-1/2 left-1/2 aspect-869/464 w-50 max-w-none animate-loader-logo md:w-80"
+              className="absolute top-1/2 left-1/2 aspect-869/464 w-50 max-w-none animate-loader-logo sm:w-80 tablet:beside:w-50"
             >
               {BARS.map(({ box, className, delay, duration }) => (
                 <div

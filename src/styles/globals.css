@@ -1,15 +1,24 @@
 /*
  * globals.css — design tokens, page defaults and the layout classes every section uses.
- * Typography is in fonts.css. One breakpoint for everything: md = 64rem (1024px). Below it the
- * mobile frame (402px wide) applies, above it the desktop frame (1440px wide).
+ * Typography is in fonts.css. Three layouts, two breakpoints:
+ *   phone     up to 600px, from the mobile frame (402px wide)
+ *   tablet    from sm = 37.5rem (600px), drawn on 820px (iPad)
+ *   desktop   from md = 64rem (1024px), from the desktop frame (1440px wide)
+ * `tablet:` is for tablets alone; `sm:` is for tablets and desktop.
  *
  *   1. Tokens   colours, spacing rhythm, radii, easing — each one is also a Tailwind utility
  *   2. Base     page defaults
- *   3. Layout   container · cover · no-scrollbar · notched · link-line
+ *   3. Layout   container · cover · no-scrollbar · notched · link-line · link-bar
  *   4. Motion   keyframes, loader, scroll-animation pre-hide, reduced motion
  */
 @import "tailwindcss";
 @import "./fonts.css";
+
+@custom-variant noscript (@media (scripting: none));
+@custom-variant tablet (@media (37.5rem <= width < 64rem));
+/* The hero: text beside the globe on wide screens, above and below it on upright ones */
+@custom-variant beside (@media (width >= 37.5rem) and (orientation: landscape));
+@custom-variant stacked (@media (width < 37.5rem) or (orientation: portrait));
 
 /* ---------- 1. Tokens ------------------------------------------------------------------ */
 /*
@@ -18,6 +27,7 @@
  * On green, yellow, blue and coral, text is always ink: white is for the logo and huge lettering.
  */
 @theme static {
+  --breakpoint-sm: 37.5rem;
   --breakpoint-md: 64rem;
 
   /* Colour */
@@ -31,8 +41,10 @@
   --color-coral: #e15b4f; /* illustration accent */
   --color-maroon: #6b0f1a; /* menu links, illustration outlines */
   --color-muted: #565455; /* placeholders, secondary text */
+  --color-cream-deep: #e7e1d3; /* a photo still loading, on cream and white */
+  --color-green-deep: #5a9333; /* a photo still loading, on green */
 
-  /* Spacing — phones; desktop values below */
+  /* Spacing — phones; tablet and desktop values below */
   --spacing-gutter: 1.25rem; /* page side padding → px-gutter (.container) */
   --spacing-header: 3.75rem; /* room the floating header takes → pt-header, scroll offset */
 
@@ -47,6 +59,15 @@
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1); /* → ease-out-expo */
+}
+
+@media (37.5rem <= width < 64rem) {
+  :root {
+    /* Tablet */
+    --spacing-gutter: 2.25rem;
+    --spacing-header: 5.25rem;
+    --radius-panel: 3rem;
+  }
 }
 
 @media (width >= 64rem) {
@@ -146,12 +167,64 @@
   }
 }
 
+/*
+ * Menu and footer links: no line at rest. On hover a bar slides in from the left and stays; it leaves
+ * to the right. It also marks the current page.
+ */
+@utility link-bar {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -0.3125rem;
+    height: 0.125rem;
+    border-radius: 1rem;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+
+  &:focus-visible::after,
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  @media (hover: hover) {
+    &:hover::after,
+    .group:hover &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
 /* ---------- 4. Motion ----------------------------------------------------------------- */
 @theme {
   --animate-float: float 5s ease-in-out infinite; /* paper plane, small photos */
   --animate-sway: sway 6s ease-in-out infinite; /* stickers */
   --animate-blink: blink 5.2s linear infinite; /* the travelers' eyes */
   --animate-steam: steam 3.2s ease-out infinite; /* coffee */
+  --animate-sweep: sweep 1.8s ease-in-out infinite; /* light passing over a photo that is loading */
+  --animate-twirl: twirl 1.8s var(--ease-out-expo) infinite; /* the star in its middle */
+
+  @keyframes sweep {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes twirl {
+    50% {
+      transform: rotate(90deg) scale(1.2);
+    }
+    100% {
+      transform: rotate(180deg);
+    }
+  }
 
   @keyframes float {
     50% {

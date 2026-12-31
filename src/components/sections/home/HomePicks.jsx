@@ -13,7 +13,7 @@ export default function HomePicks() {
   const { frameRef, trackRef, handlers } = useMarquee({ copies: COPIES });
 
   return (
-    <section className="pt-16 pb-22 md:pt-17.25 md:pb-51">
+    <section className="pt-16 pb-22 md:pt-17.25 md:pb-51 tablet:pt-20 tablet:pb-32">
       <div className="container">
         <SectionHeading
           id="travel-picks"
@@ -23,7 +23,7 @@ export default function HomePicks() {
         />
       </div>
 
-      <div data-reveal className="mt-8.5 md:mt-16">
+      <div data-reveal className="mt-8.5 md:mt-16 tablet:mt-11">
         <div
           ref={frameRef}
           {...handlers}

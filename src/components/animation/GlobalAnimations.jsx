@@ -16,7 +16,7 @@ import { pageUncovered } from "@/lib/loader";
  *        data-reveal="stagger"           its children do, one after another (lists, grids)
  *        data-reveal="fade"              opacity only
  *   <img data-parallax="0.15" />        drifts against the scroll (inside an overflow-hidden frame)
- *   <div data-drift="3">…</div>         the whole element floats against the scroll, by that many rem
+ *   <div data-drift="3">…</div>         the whole element moves up as you scroll, by that many rem
  *
  * What's on screen as a page opens plays straight away, one after another in page order; the
  * rest plays as it scrolls into view, and reverses when scrolled back above. Until set up, these
@@ -97,7 +97,8 @@ function parallax(el) {
 
 function drift(el) {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const distance = (Number(el.dataset.drift) || 2) * rem;
+  const phone = window.matchMedia("(width < 37.5rem)").matches; // less room around things there
+  const distance = (Number(el.dataset.drift) || 2) * rem * (phone ? 0.6 : 1);
   gsap.fromTo(
     el,
     { y: distance / 2 },

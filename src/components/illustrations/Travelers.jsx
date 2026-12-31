@@ -37,6 +37,7 @@ function Layer({ name }) {
       width={width}
       height={height}
       unoptimized
+      loading="eager"
       draggable={false}
       data-part={name}
       className="absolute max-w-none"

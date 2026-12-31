@@ -1,4 +1,7 @@
-/** Photo cards: rounded corners, an opening "burst" from the globe's core, and no far side in the close-up */
+/**
+ * Photo cards: rounded corners, an opening "burst" from the globe's core, and no far side in the
+ * close-up. While its photo loads a card is a skeleton: deep green, with light passing over it.
+ */
 export const cardVertex = /* glsl */ `
   uniform float uOpen;
   attribute vec3 aCenter;
@@ -24,6 +27,8 @@ export const cardFragment = /* glsl */ `
   uniform sampler2D uMap;
   uniform float uDive;
   uniform float uRadius;
+  uniform float uLoaded;
+  uniform float uTime;
   varying vec2 vUv;
   varying vec2 vLocal;
   varying vec2 vHalf;
@@ -35,7 +40,9 @@ export const cardFragment = /* glsl */ `
     float alpha = 1.0 - smoothstep(-edge, 0.0, d);
     if (!gl_FrontFacing) alpha *= 1.0 - smoothstep(0.0, 0.6, uDive);
     if (alpha < 0.01) discard;
-    gl_FragColor = vec4(texture2D(uMap, vUv).rgb, alpha);
+    float sweep = 1.0 - smoothstep(0.0, 0.5, abs(vUv.x - fract(uTime * 0.55) * 2.4 + 0.7));
+    vec3 skeleton = mix(vec3(0.353, 0.576, 0.2), vec3(0.55, 0.74, 0.42), sweep); // --color-green-deep, lit
+    gl_FragColor = vec4(mix(skeleton, texture2D(uMap, vUv).rgb, uLoaded), alpha);
   }
 `;
 

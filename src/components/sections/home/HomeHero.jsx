@@ -29,15 +29,15 @@ export default function HomeHero() {
   const layer = "pointer-events-none relative transition-[opacity,translate] duration-900 ease-out-expo";
 
   return (
-    <section className="sticky top-[min(0px,calc(100svh-40rem))] h-[calc(100svh-2.5rem)] min-h-160 overflow-hidden bg-green md:top-[min(0px,calc(100svh-36rem))] md:h-svh md:min-h-144">
+    <section className="sticky top-[min(0px,calc(100svh-var(--hero-min)))] h-svh min-h-(--hero-min) overflow-hidden bg-green [--hero-min:40rem] beside:[--hero-min:22rem] md:beside:[--hero-min:36rem]">
       <HeroGlobe dived={dived} onDive={() => setDived(true)} className="absolute inset-0 size-full" />
 
-      <div className="pointer-events-none relative container flex h-full flex-col justify-between pt-19 pb-17.5 md:flex-row md:items-center md:py-0">
-        <div className={cn(layer, dived && "-translate-x-10 opacity-0")} inert={dived}>
-          <h1 className="max-w-80" data-heading-effect>
+      <div className="pointer-events-none relative container flex h-full flex-col justify-between pt-19 pb-17.5 sm:items-center sm:pt-30 sm:pb-20 beside:flex-row beside:py-0">
+        <div className={cn(layer, "sm:stacked:text-center", dived && "-translate-x-10 opacity-0")} inert={dived}>
+          <h1 className="max-w-80 sm:stacked:max-w-[12em] sm:stacked:text-balance" data-heading-effect>
             {siteConfig.tagline}
           </h1>
-          <div className="mt-3.75 max-md:hidden" data-reveal>
+          <div className="mt-3.75 stacked:hidden" data-reveal>
             <Button variant="paper" star onClick={() => setDived(true)} className="pointer-events-auto">
               Dive into the globe
             </Button>
@@ -47,15 +47,18 @@ export default function HomeHero() {
         <div
           className={cn(
             layer,
-            "flex flex-col items-center max-md:text-center md:w-70",
-            dived && "opacity-0 max-md:translate-y-10 md:translate-x-10",
+            "flex flex-col items-center md:beside:w-70 tablet:beside:w-56 stacked:text-center",
+            dived && "opacity-0 beside:translate-x-10 stacked:translate-y-10",
           )}
           inert={dived}
         >
-          <p className="max-w-80 md:text-[1.125rem] md:leading-6.75" data-para-effect>
+          <p
+            className="max-w-80 beside:text-[1.125rem] beside:leading-6.75 sm:stacked:max-w-125 sm:stacked:text-lead"
+            data-para-effect
+          >
             Real people on real roads. Stories, guides and videos from 56 countries, by the makers of Peking Express.
           </p>
-          <div className="mt-5.5 md:hidden" data-reveal>
+          <div className="mt-5.5 beside:hidden" data-reveal>
             <Button variant="paper" star onClick={() => setDived(true)} className="pointer-events-auto">
               Dive into the globe
             </Button>

@@ -40,7 +40,7 @@ src/
     illustrations/           Travelers, PaperPlane
     animation/               GlobalAnimations (data attributes), ScrollLine (lines drawn by scrolling)
     icons/                   StarIcon, ArrowIcon, SearchIcon
-    ui/                      Button, NavLink, TextLink, SectionHeading, Tags, Panel
+    ui/                      Button, NavLink, TextLink, SectionHeading, Tags, Panel, Photo, Skeleton
     providers/, seo/         smooth scroll, JSON-LD
   config/site.js             ← the brand, every link and the menus
   data/                      ← the content: episodes, stories, guides, creators, globe photos, line paths
@@ -55,16 +55,16 @@ src/
 - **Brand, links, menus, footer:** `src/config/site.js`. It also feeds titles, structured data, sitemap, robots.txt, llms.txt, manifest and social card.
 - **Episodes, stories, guides, creators:** the lists in `src/data/`. Add an item and the cards, search and structured data follow.
 - **Globe photos:** `src/data/globe.js`, with the files in `public/images/home/globe/`.
-- **Green and yellow lines:** the SVG paths in `src/data/lines.js`, one per frame (desktop and mobile).
+- **Green and yellow lines:** the SVG paths in `src/data/lines.js`, one per layout (desktop, tablet, mobile).
 
 ## Design system
 
-Everything is measured from the two frames: 1440px (desktop) and 402px (mobile). The root font size follows the screen width, so `1rem` is always 16px of the frame. There is one breakpoint, `md` = 64rem (1024px).
+Everything is measured from the two frames: 1440px (desktop) and 402px (mobile). The root font size follows the screen width, so `1rem` is always 16px of the frame. There are three layouts: phone, tablet from 600px (`sm`) and desktop from 1024px (`md`). Tablets have their own sizes, places and lines, drawn on 820px; classes starting with `tablet:` apply to them alone.
 
 - **Colours:** `ink`, `paper`, `cream`, `green`, `lime`, `yellow`, `blue`, `coral`, `maroon`, `muted` — as `text-*`, `bg-*`, `border-*`. Text on green, yellow and blue is always ink.
 - **Headings:** `h1`–`h6` in Zalando Sans Expanded ExtraBold (one `h1` per page). `heading` gives other elements the same look.
 - **Text:** `text-statement`, `text-lead`, `text-body-lg`, `text-body`, `text-link`, `text-cta`, `text-ui` in Zalando Sans.
-- **Layout:** `container`, `cover`, `no-scrollbar`, `notched` (the creators' ticket shape), `link-line`; `px-gutter`, `pt-header`; corners `rounded-panel`, `rounded-card`, `rounded-photo`, `rounded-episode`.
+- **Layout:** `container`, `cover`, `no-scrollbar`, `notched` (the creators' ticket shape), `link-line` (text links), `link-bar` (menu and footer links); `px-gutter`, `pt-header`; corners `rounded-panel`, `rounded-card`, `rounded-photo`, `rounded-episode`.
 
 ## Animations
 
@@ -84,6 +84,8 @@ For text and images, add a data attribute; no animation code needed in the secti
 - `data-img-effect` — the frame opens while the image settles from a zoom
 - `data-reveal` — fades up; `="stagger"` does its children one by one; `="fade"` is opacity only
 - `data-parallax="0.15"` — an image drifts inside its frame; `data-drift="3"` — the element itself drifts, by that many rem
+
+Photos show a skeleton in the brand colours until they have loaded: use `Photo` instead of `next/image`. After the page has opened, the remaining photos are fetched ahead of the scroll.
 
 Visitors who ask their device for less motion get a still page with everything visible.
 

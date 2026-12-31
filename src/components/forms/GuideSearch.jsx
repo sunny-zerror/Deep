@@ -63,7 +63,7 @@ export default function GuideSearch({ className }) {
           setFocused(true);
           event.currentTarget.elements.question.focus();
         }}
-        className="group flex h-13 items-center rounded-full bg-paper p-1 transition-shadow duration-300 focus-within:ring-3 focus-within:ring-ink md:h-22 md:p-2.5"
+        className="group flex h-13 items-center rounded-full bg-paper p-1 transition-shadow duration-300 focus-within:ring-3 focus-within:ring-ink md:h-22 md:p-2.5 tablet:h-15 tablet:p-1.5"
       >
         <label htmlFor="question" className="sr-only">
           What do you need to know?
@@ -77,7 +77,7 @@ export default function GuideSearch({ className }) {
           placeholder="What do you need to know?"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
-          className="h-full min-w-0 flex-1 appearance-none bg-transparent pl-4 text-body outline-none placeholder:text-muted md:pl-7.5 md:text-[1.75rem] [&::-webkit-search-cancel-button]:hidden"
+          className="h-full min-w-0 flex-1 appearance-none bg-transparent pl-4 text-body outline-none placeholder:text-muted md:pl-7.5 md:text-[1.75rem] tablet:pl-5 tablet:text-[1.1875rem] [&::-webkit-search-cancel-button]:hidden"
         />
         <button
           type="submit"

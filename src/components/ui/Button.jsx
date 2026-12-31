@@ -9,8 +9,8 @@ const VARIANTS = {
 };
 
 const SIZES = {
-  md: "h-11 px-5",
-  sm: "h-10 px-4 md:h-12 md:px-4.5",
+  md: "h-11 px-5 tablet:h-12 tablet:px-6",
+  sm: "h-10 px-4 md:h-12 md:px-4.5 tablet:h-11 tablet:px-5",
 };
 
 /**

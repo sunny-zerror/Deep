@@ -42,7 +42,7 @@ export default function NewsletterForm() {
       <p role="status" className="not-empty:pb-3">
         {MESSAGES[status]}
       </p>
-      <div className="flex h-13 items-center rounded-full bg-paper p-1 transition-shadow duration-300 focus-within:ring-3 focus-within:ring-ink md:h-17 md:p-2">
+      <div className="flex h-13 items-center rounded-full bg-paper p-1 transition-shadow duration-300 focus-within:ring-3 focus-within:ring-ink md:h-17 md:p-2 tablet:h-15 tablet:p-1.5">
         <label htmlFor="newsletter-email" className="sr-only">
           Your email
         </label>

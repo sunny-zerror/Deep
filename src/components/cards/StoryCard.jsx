@@ -1,6 +1,6 @@
-import Image from "next/image";
 import ArrowIcon from "@/components/icons/ArrowIcon";
 import NavLink from "@/components/ui/NavLink";
+import Photo from "@/components/ui/Photo";
 import Tags from "@/components/ui/Tags";
 import { links } from "@/config/site";
 import { cn } from "@/utils/cn";
@@ -21,10 +21,10 @@ function ReadStory({ className }) {
   );
 }
 
-function Photo({ story, className, sizes }) {
+function StoryPhoto({ story, className, sizes }) {
   return (
-    <div className={cn("overflow-hidden rounded-sm", className)}>
-      <Image
+    <div className={cn("relative overflow-hidden rounded-sm", className)}>
+      <Photo
         src={story.image}
         alt={story.alt}
         width={736}
@@ -38,20 +38,26 @@ function Photo({ story, className, sizes }) {
 
 const cardLink = "after:absolute after:inset-0 after:rounded-card";
 
-/** The blue card with a sticker: the same layout on every screen */
+/** The blue card with a sticker. On tablets it lies across the whole row, photo on the left. */
 function FeaturedStory({ story }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-card bg-blue p-4 md:min-h-137">
-      <div className="relative">
-        <Photo story={story} className="h-62 md:h-69" sizes="(width >= 64rem) 26vw, 90vw" />
+    <article className="group relative flex h-full flex-col rounded-card bg-blue p-4 md:min-h-137 tablet:flex-row tablet:gap-6">
+      <div className="relative tablet:w-1/2">
+        <StoryPhoto
+          story={story}
+          className="h-62 md:h-69 tablet:h-76"
+          sizes="(width >= 64rem) 26vw, (width >= 37.5rem) 45vw, 90vw"
+        />
         <Tags category={story.category} minutes={story.minutes} className="absolute bottom-3 left-3" />
       </div>
-      <h3 className="mt-5 px-1">
-        <NavLink href={`${links.stories}/${story.slug}`} className={cardLink}>
-          {story.title}
-        </NavLink>
-      </h3>
-      <ReadStory className="mt-9 md:mt-auto" />
+      <div className="flex flex-1 flex-col">
+        <h3 className="mt-5 px-1 tablet:mt-3">
+          <NavLink href={`${links.stories}/${story.slug}`} className={cardLink}>
+            {story.title}
+          </NavLink>
+        </h3>
+        <ReadStory className="mt-9 md:mt-auto tablet:mt-auto" />
+      </div>
 
       {story.sticker && (
         <p className="absolute -top-7.5 -left-5 grid size-23 animate-sway place-items-center rounded-full bg-yellow text-center leading-5 uppercase transition-[scale,rotate] duration-1000 ease-out-expo group-hover:scale-110 group-hover:rotate-360">
@@ -62,28 +68,32 @@ function FeaturedStory({ story }) {
   );
 }
 
-/** A white card on desktop, a compact row on phones */
+/** A white card on tablets and desktop, a compact row on phones */
 export default function StoryCard({ story, featured }) {
   if (featured) return <FeaturedStory story={story} />;
 
   return (
-    <article className="group relative flex h-full gap-3.5 rounded-card bg-paper p-3 md:min-h-137 md:flex-col md:gap-0 md:p-4">
-      <Photo story={story} className="h-32 w-29 shrink-0 md:h-69 md:w-full" sizes="(width >= 64rem) 26vw, 30vw" />
-      <div className="flex flex-col justify-center max-md:items-start md:mt-5 md:px-1">
+    <article className="group relative flex h-full gap-3.5 rounded-card bg-paper p-3 sm:flex-col sm:gap-0 sm:p-4 md:min-h-137">
+      <StoryPhoto
+        story={story}
+        className="h-32 w-29 shrink-0 sm:w-full md:h-69 tablet:h-58"
+        sizes="(width >= 64rem) 26vw, (width >= 37.5rem) 44vw, 30vw"
+      />
+      <div className="flex flex-col justify-center max-sm:items-start sm:mt-5 sm:px-1 tablet:mb-6">
         <Tags
           category={story.category}
           minutes={story.minutes}
-          timeClassName="bg-cream md:bg-paper"
-          className="md:absolute md:top-7 md:left-7"
+          timeClassName="bg-cream sm:bg-paper"
+          className="sm:absolute sm:top-7 sm:left-7"
         />
-        <h3 className="mt-2 text-h6 leading-[1.17] md:mt-0 md:text-h4 md:leading-[1.125]">
+        <h3 className="mt-2 text-h6 leading-[1.17] sm:mt-0 sm:text-h4 sm:leading-[1.125]">
           <NavLink href={`${links.stories}/${story.slug}`} className={cardLink}>
             {story.title}
           </NavLink>
         </h3>
-        <p className="mt-2 max-md:hidden">{story.text}</p>
+        <p className="mt-2 max-sm:hidden">{story.text}</p>
       </div>
-      <ReadStory className="mt-auto max-md:hidden" />
+      <ReadStory className="mt-auto max-sm:hidden" />
     </article>
   );
 }

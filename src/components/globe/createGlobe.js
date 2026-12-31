@@ -59,6 +59,28 @@ const NEAR = {
   portrait: { distance: 1.5, latitude: -4.7, aim: 4.5, fov: 64 },
 };
 
+/**
+ * Radius of the whole globe per layout of the hero, in pixels. The last term keeps it clear of the
+ * text: above and below it when stacked, on both sides when beside.
+ */
+const RADIUS = {
+  phone: (width, height, rem) => Math.min(width * 0.43, height * 0.24, height / 2 - rem * 12.75),
+  stacked: (width, height, rem) => Math.min(width * 0.4, height * 0.27, height / 2 - rem * 15),
+  sideways: (width, height, rem) => Math.min(height * 0.36, width / 2 - rem * 19),
+  beside: (width, height, rem) => Math.min(height * 0.348, width * 0.222, width / 2 - rem * 23.5),
+};
+
+/** How far below the middle of the screen it sits, in screen heights */
+const DROP = { phone: 0.008, stacked: 0.012, sideways: 0.05, beside: 0.03 };
+
+/** The same conditions as the `beside` and `stacked` variants in globals.css */
+function heroLayout() {
+  const is = (query) => window.matchMedia(query).matches;
+  if (is("(width < 37.5rem)")) return "phone";
+  if (is("(orientation: portrait)")) return "stacked";
+  return is("(width < 64rem)") ? "sideways" : "beside";
+}
+
 const SPIN = { far: 0.075, near: 0.012 }; // radians per second
 const MAX_TILT = { far: 0.35, near: 0.6 };
 
@@ -148,7 +170,12 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
   scene.add(globe);
   const camera = new PerspectiveCamera(50, 1, 0.05, 10);
 
-  const shared = { uOpen: { value: still ? 1 : 0 }, uDive: { value: 0 }, uRadius: { value: 0.016 } };
+  const shared = {
+    uOpen: { value: still ? 1 : 0 },
+    uDive: { value: 0 },
+    uRadius: { value: 0.016 },
+    uTime: { value: 0 },
+  };
   const uLine = { value: 2 };
 
   // ---------- Photos ----------
@@ -167,7 +194,7 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
         new ShaderMaterial({
           vertexShader: cardVertex,
           fragmentShader: cardFragment,
-          uniforms: { ...shared, uMap: { value: map } },
+          uniforms: { ...shared, uMap: { value: map }, uLoaded: { value: 0 } },
           transparent: true,
           side: DoubleSide,
         }),
@@ -177,23 +204,26 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
     return materials.get(name);
   };
 
-  /** Loads a size of every photo; resolves when they're all in. A photo that fails keeps the size it had. */
-  const loadPhotos = (suffix) =>
-    Promise.all(
-      [...images].map(async ([name, map]) => {
-        const image = new Image();
-        image.src = `/images/home/globe/${name}${suffix}.webp`;
-        try {
-          await image.decode();
-        } catch {
-          return;
-        }
-        if (disposed) return;
-        map.dispose(); // the size changes, so the GPU copy has to be made again
-        map.image = image;
-        map.needsUpdate = true;
-      }),
-    );
+  /**
+   * Loads a size of every photo. Until its first one is in, a card is a skeleton (see cardFragment);
+   * a photo that fails keeps the size it had.
+   */
+  const loadPhotos = (suffix) => {
+    images.forEach(async (map, name) => {
+      const image = new Image();
+      image.src = `/images/home/globe/${name}${suffix}.webp`;
+      try {
+        await image.decode();
+      } catch {
+        return;
+      }
+      if (disposed) return;
+      map.dispose(); // the size changes, so the GPU copy has to be made again
+      map.image = image;
+      map.needsUpdate = true;
+      gsap.to(materials.get(name).uniforms.uLoaded, { value: 1, duration: still ? 0 : 0.6 });
+    });
+  };
 
   const cards = layoutCards(photos, clips);
   cards.forEach((card) => {
@@ -243,7 +273,7 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
   const pauseClips = () => films.forEach(({ video }) => video.pause());
 
   // ---------- Camera ----------
-  const view = { width: 1, height: 1, rem: 16 };
+  const view = { width: 1, height: 1, rem: 16, layout: "phone" };
   const state = { dive: 0 };
   const position = new Vector3();
   const target = new Vector3();
@@ -254,10 +284,7 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
     const portrait = width < height;
 
     // Whole globe: its radius on screen comes from the frames, and the field of view follows
-    // On small phones and laptops the last term keeps it clear of the text
-    const radius = portrait
-      ? Math.min(width * 0.43, height * 0.24, height / 2 - view.rem * 12.75)
-      : Math.min(height * 0.348, width * 0.222, width / 2 - view.rem * 23.5);
+    const radius = RADIUS[view.layout](width, height, view.rem);
     const farFov = 2 * MathUtils.radToDeg(Math.atan(height / 2 / (radius * Math.sqrt(FAR.distance ** 2 - 1))));
     const near = portrait ? NEAR.portrait : NEAR.landscape;
     camera.fov = MathUtils.lerp(farFov, near.fov, t);
@@ -273,12 +300,13 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
     camera.lookAt(target);
 
     // The globe sits a little below the middle of the screen
-    camera.setViewOffset(width, height, 0, -height * (portrait ? 0.008 : 0.03) * (1 - t), width, height);
+    camera.setViewOffset(width, height, 0, -height * DROP[view.layout] * (1 - t), width, height);
   };
 
   const resize = () => {
     view.width = canvas.clientWidth || 1;
     view.height = canvas.clientHeight || 1;
+    view.layout = heroLayout();
     view.rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const ratio = Math.min(window.devicePixelRatio, 2);
     renderer.setPixelRatio(ratio);
@@ -302,6 +330,7 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
 
   const tick = (_time, delta) => {
     const dt = Math.min(delta, 50) / 1000;
+    if (!still) shared.uTime.value += dt;
     const spin = still ? 0 : MathUtils.lerp(SPIN.far, SPIN.near, state.dive) + boost.value;
     turn.velocity *= Math.exp(-3.2 * dt);
     turn.y += (spin + turn.velocity) * dt;
@@ -367,9 +396,10 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
   };
 
   return {
-    /** Shows the globe once its photos are in and `cue` (a promise) has resolved; resolves then */
+    /** Shows the globe once `cue` (a promise) has resolved, with the photos that are in by then */
     async open(cue) {
-      await Promise.all([loadPhotos("-sm"), cue]);
+      loadPhotos("-sm");
+      await cue;
       if (disposed) return;
       gsap.to(shared.uOpen, { value: 1, duration: still ? 0 : 2.4, ease: "power2.out" });
       gsap.to(boost, { value: 0, duration: 2.6, ease: "power3.out" });
@@ -392,7 +422,7 @@ export function createGlobe(canvas, { photos, clips, still = false }) {
       disposed = true;
       flight?.kill();
       facing?.kill();
-      gsap.killTweensOf([shared.uOpen, boost]);
+      gsap.killTweensOf([shared.uOpen, boost, ...[...materials.values()].map((item) => item.uniforms.uLoaded)]);
       films.forEach(({ video, map }) => {
         video.pause();
         video.removeAttribute("src");

@@ -8,6 +8,9 @@ import { cn } from "@/utils/cn";
 const TIP = 0.72;
 const SAMPLES = 160;
 
+/** Each drawing shows on its own screens */
+const FRAMES = { desktop: "max-md:hidden", tablet: "max-sm:hidden md:hidden", mobile: "sm:hidden" };
+
 /**
  * How much of the path to show when the tip has reached depth `y`. Follows the lowest point the
  * line has got to, mixed with a steady pace so loops are drawn around instead of skipped over.
@@ -69,14 +72,15 @@ export default function ScrollLine({ line, className }) {
       };
 
       mm.add("(prefers-reduced-motion: no-preference) and (width >= 64rem)", draw("[data-line=desktop]"));
-      mm.add("(prefers-reduced-motion: no-preference) and (width < 64rem)", draw("[data-line=mobile]"));
+      mm.add("(prefers-reduced-motion: no-preference) and (37.5rem <= width < 64rem)", draw("[data-line=tablet]"));
+      mm.add("(prefers-reduced-motion: no-preference) and (width < 37.5rem)", draw("[data-line=mobile]"));
     },
     { scope },
   );
 
   return (
     <div ref={scope} aria-hidden className={cn("pointer-events-none absolute inset-x-0 top-0", className)}>
-      {["desktop", "mobile"].map((frame) => {
+      {Object.entries(FRAMES).map(([frame, visibility]) => {
         const { box, width, d } = line[frame];
         return (
           <svg
@@ -89,7 +93,7 @@ export default function ScrollLine({ line, className }) {
             strokeWidth={width}
             strokeLinecap="round"
             style={{ height: `${box[3] / 16}rem` }}
-            className={cn("w-full", frame === "desktop" ? "max-md:hidden" : "md:hidden")}
+            className={cn("w-full", visibility)}
           >
             <path d={d} />
           </svg>

@@ -1,11 +1,11 @@
 import { RiPlayFill } from "@remixicon/react";
-import Image from "next/image";
 import Button from "@/components/ui/Button";
+import Photo from "@/components/ui/Photo";
 import { cn } from "@/utils/cn";
 
 /**
  * A vodcast episode. On desktop one card is `open` (wide, with details) and the others are narrow
- * with only their title; on phones every card shows its details.
+ * with only their title; on phones and tablets every card shows its details.
  */
 export default function EpisodeCard({ episode, open, onOpen, onPlay, className }) {
   const { title, text, minutes, image, alt, focus = 50 } = episode;
@@ -19,7 +19,7 @@ export default function EpisodeCard({ episode, open, onOpen, onPlay, className }
     <article
       onPointerMove={openOnHover}
       className={cn(
-        "group relative h-106 w-79.5 shrink-0 snap-start overflow-hidden rounded-episode text-paper transition-[flex-grow] duration-900 ease-out-expo md:h-125 md:w-0 md:shrink md:basis-0",
+        "group relative h-106 w-79.5 shrink-0 snap-start overflow-hidden rounded-episode text-paper transition-[flex-grow] duration-900 ease-out-expo md:h-125 md:w-0 md:shrink md:basis-0 tablet:h-118 tablet:w-88",
         open ? "md:grow-[3.18]" : "md:grow",
         className,
       )}
@@ -28,12 +28,13 @@ export default function EpisodeCard({ episode, open, onOpen, onPlay, className }
         Desktop: as wide as the open card, so the photo doesn't rescale while the card opens. It
         slides so that `focus` (percent from its left) is in the middle of the closed card.
       */}
-      <Image
+      <Photo
+        tone="green"
         src={image}
         alt={alt}
         width={930}
         height={664}
-        sizes="(width >= 64rem) 49vw, 80vw"
+        sizes="(width >= 64rem) 49vw, (width >= 37.5rem) 46vw, 80vw"
         style={{ "--focus": `-${open ? 50 : focus}%` }}
         className="absolute inset-0 size-full object-cover transition-[scale,translate] duration-900 ease-out-expo group-hover:scale-104 md:left-1/2 md:w-[max(100%,49vw)] md:max-w-none md:translate-x-(--focus)"
       />
@@ -58,11 +59,11 @@ export default function EpisodeCard({ episode, open, onOpen, onPlay, className }
       {/* Details */}
       <div
         className={cn(
-          "absolute inset-x-5 bottom-4.5 transition-[opacity,translate] duration-700 ease-out-expo md:inset-x-7 md:bottom-7.5 md:min-w-[calc(51vw-7rem)]",
+          "absolute inset-x-5 bottom-4.5 transition-[opacity,translate] duration-700 ease-out-expo md:inset-x-7 md:bottom-7.5 md:min-w-[calc(51vw-7rem)] tablet:inset-x-6 tablet:bottom-6",
           open ? "md:translate-y-0 md:opacity-100 md:delay-200" : "md:invisible md:translate-y-6 md:opacity-0",
         )}
       >
-        <h3 className="max-w-60 text-feature leading-none text-balance md:max-w-116">{title}</h3>
+        <h3 className="max-w-60 text-feature leading-none text-balance md:max-w-116 tablet:max-w-70">{title}</h3>
         <p className="mt-2.5 md:hidden">{text}</p>
         <div className="mt-3 flex items-center gap-7 border-t border-paper/70 pt-3 md:mt-4.5 md:pt-5 md:text-body-lg">
           <p className="max-md:hidden">{text}</p>
